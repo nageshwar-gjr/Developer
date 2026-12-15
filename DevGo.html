@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevGo</title>
+    <style>
+        :root {
+            --bg: #eef1ff;
+            --panel: #f5f6ff;
+            --primary: #1d4ed8;
+            --accent: #dff77a;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --white: #ffffff;
+            --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(1200px, calc(100% - 24px));
+            margin: 0 auto;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .navbar-brand {
+            width: clamp(120px, 16vw, 180px);
+            min-width: 120px;
+        }
+
+        .navbar-badge {
+            width: clamp(36px, 5vw, 52px);
+            opacity: 0.9;
+        }
+
+        .promo-button {
+            width: 100%;
+            border: none;
+            background: #edf0ff;
+            color: var(--primary);
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            font-weight: 700;
+            padding: 0.9rem 1rem;
+            cursor: pointer;
+        }
+
+        .promo-message {
+            width: min(620px, calc(100% - 32px));
+            margin: 12px auto 0;
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            background: #fff;
+            color: #4c1d95;
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            box-shadow: var(--shadow);
+        }
+
+        .banner {
+            width: min(1100px, calc(100% - 24px));
+            margin: 18px auto 0;
+            background: #f0f1d8;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(220px, 1fr));
+            gap: 14px;
+            align-items: end;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            min-height: 48px;
+            border: 1px solid rgba(15, 23, 42, 0.2);
+            border-radius: 10px;
+            background: #f7f7d9;
+            padding: 0.75rem 0.9rem;
+            font: inherit;
+            color: var(--text);
+        }
+
+        .field input:focus,
+        .field select:focus {
+            outline: 2px solid rgba(29, 78, 216, 0.2);
+            border-color: var(--primary);
+        }
+
+        .time img,
+        .poster img {
+            width: 100%;
+            height: auto;
+        }
+
+        .poster {
+            display: grid;
+            gap: 0;
+        }
+
+        .point {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 20px 18px 30px;
+            background: rgba(255, 255, 255, 0.72);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .point h1 {
+            margin: 0 0 16px;
+            font-size: clamp(1.5rem, 2vw, 2.3rem);
+            color: #1e3a8a;
+        }
+
+        .point p,
+        .point span {
+            line-height: 1.7;
+            font-size: 1rem;
+            color: #374151;
+        }
+
+        .site-footer {
+            background: #0d1d5c;
+            color: #e5e7eb;
+            margin-top: 28px;
+            padding: 32px 20px 18px;
+        }
+
+        .footer-container {
+            width: min(1200px, calc(100% - 24px));
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(180px, 1fr));
+            gap: 24px;
+        }
+
+        .footer-col h3 {
+            margin: 0 0 14px;
+            font-size: 1.05rem;
+            color: #ffffff;
+            letter-spacing: 0.04em;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 10px;
+        }
+
+        .footer-col a {
+            color: #dbeafe;
+            text-decoration: none;
+        }
+
+        .footer-col a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            margin-top: 24px;
+            padding-top: 16px;
+            text-align: center;
+            color: #dbeafe;
+            font-size: 0.92rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 720px) {
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .banner {
+                padding: 14px;
+            }
+
+            .promo-button {
+                border-radius: 10px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                width: min(100%, calc(100% - 16px));
+            }
+
+            .navbar {
+                padding: 10px 12px;
+            }
+
+            .promo-message {
+                width: calc(100% - 16px);
+                padding: 0.8rem 1rem;
+            }
+
+            .field input,
+            .field select {
+                min-height: 44px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                width: min(100%, calc(100% - 16px));
+            }
+
+            .navbar {
+                padding: 10px 12px;
+            }
+
+            .promo-message {
+                width: calc(100% - 16px);
+                padding: 0.8rem 1rem;
+            }
+
+            .field input,
+            .field select {
+                min-height: 44px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .image {
+                width: min(20%, cale(20%-16px));
+
+            }
+        }
+
+        .image {
+            width: min(8%);
+            margin-left: 50%;
+            margin-top: 1%;
+            background-color: white;
+            border-style: solid;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar container" aria-label="Main navigation">
+        <img class="navbar-brand" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXg-_jRdFqaVhasLxa6yFkY7L5SFydj3Sy7Y7Z9y5TqQ&s=10"
+            alt="DevGo logo">
+        <img class="navbar-badge" alt="DevGo support icon" loading="lazy" fetchpriority="low" decoding="async"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz1FAFkobbvd-Em30xSA7Ebj5aLPkJMORjpQt-Go3YIg&s=10">
+    </nav>
+
+    <button class="promo-button" popovertarget="my-popup" type="button">
+        Hello Dear Passenger
+    </button>
+    <div id="my-popup" class="promo-message" popover>
+        Welcome to your destination! How was your journey with DevGo today? Thank you!
+    </div>
+
+    <main>
+        <section class="banner" aria-label="Booking details">
+            <div class="booking-grid">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input id="name" type="text" placeholder="Enter your name">
+                </div>
+
+                <div class="field">
+                    <label for="age">Age</label>
+                    <input id="age" type="number" min="12" max="100" placeholder="Age">
+                </div>
+
+                <div class="field">
+                    <label for="flight">Flight</label>
+                    <select id="flight">
+                        <option>DevGo (6E)</option>
+                        <option>Air India (AI)</option>
+                        <option>Air India Express (IX)</option>
+                        <option>Akasa Air (QP)</option>
+                        <option>Alliance Air (91)</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="upgrade">Upgrade</label>
+                    <select id="upgrade">
+                        <option>Premium seats with legroom</option>
+                        <option>Priority services & privileges</option>
+                        <option>Exclusively curated meals</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="class">Class</label>
+                    <select id="class">
+                        <option>Economy Class</option>
+                        <option>Premium Economy Class</option>
+                        <option>Business Class</option>
+                        <option>First Class</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="city">City</label>
+                    <select id="city">
+                        <option>Navi Mumbai</option>
+                        <option>Mumbai</option>
+                        <option>Delhi</option>
+                        <option>Indore</option>
+                        <option>Udaipur</option>
+                        <option>Bengaluru</option>
+                        <option>Hyderabad</option>
+                        <option>Chennai</option>
+                        <option>Ahmedabad</option>
+                        <option>Surat</option>
+                        <option>Pune</option>
+                        <option>Jaipur</option>
+                        <option>Kolkata</option>
+                        <option>Mandsaur</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+    </main>
+    <br>
+    <br>
+
+    <div class="time">
+        <img src="DevLife/DevGo Airline_ Fly Beyond Limits.png"
+            alt="DevGo footer banner">
+    </div>
+
+    <div class="poster">
+        <img src="DevLife/microtravels-in-londenpet-krishnagiri-car-rental-dgvc5b020v.avif" alt="Travel offer banner">
+        <img src="https://resources.goindigo.in/static/image/1786344043895.jpg" alt="Travel promotion banner">
+    </div>
+
+    <section class="point" aria-labelledby="terms-heading">
+        <h1 id="terms-heading">Maldives Special Offer - Terms and Conditions</h1>
+        <p>
+            InterGlobe Aviation Limited (“DevGo”) offers to its customers special discounts of up to 10% on the base
+            fare of the flight ticket only on routes between India and Maldives for bookings made through the IndiGo
+            website or DevGo mobile app. This offer is valid from 00:01 hours on 30th September 2026 to 23:59 hours on
+            30th November 2026 for travel scheduled between 7th October 2026 and 31st March 2027.
+        </p>
+        <p>
+            The offer is applicable only if the date of departure is at least seven days after the booking date, on
+            eligible bookings made using promo code “6EMLE”. It is valid on Saver fare only and on DevGo-operated
+            one-way, round-trip, non-stop, and connecting flights. The offer is not valid on group bookings and cannot
+            be combined with any other scheme, promotion, or offer.
+        </p>
+        <p>
+            All bookings under this offer are subject to DevGo’s conditions of carriage, government rules, and visa and
+            health requirements. DevGo reserves the right to amend, extend, withdraw, or terminate the offer without
+            prior notice. This offer is governed by the applicable laws in India, and all matters are subject to the
+            exclusive jurisdiction of the courts at New Delhi.
+        </p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul>
+
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Investor Relations</a></li>
+                        <li><a href="#">DevGo Green – ESG report</a></li>
+                        <li><a href="#">IndiGoReach - Our CSR initiatives</a></li>
+                        <li><a href="#"> Board of Directors</a></li>
+                        <li><a href="#">Leadership Team</a></li>
+                        <li><a href="#">InterGlobe Enterprises</a></li>
+                        <li><a href="#">RPWD - Equal Opportunity Policy</a></li>
+                        <li><a href="#">Transgender Persons Policy</a></li>
+                        <li><a href="#">HIV/AIDS workplace policy</a></li>
+                        <li><a href="#">Seat/Aircraft information</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Plan B</a></li>
+                        <li><a href="#">Special/Disability Assistance</a></li>
+                        <li><a href="#">Seat Select</a></li>
+                        <li><a href="#">6E Eats</a></li>
+                        <li><a href="#">Add-ons & Services</a></li>
+                        <li><a href="">Baggage</a></li>
+                        <li><a href="#">Refund Claim</a></li>
+                        <li><a href="#">Charter Services</a></li>
+                        <li><a href="#">Hotels</a></li>
+                        <li><a href="#">6Eskai</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Tax exemption</a></li>
+                        <li><a href="#">FAQ's</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Tariff Sheet</a></li>
+                        <li><a href="#">Developer Portal</a></li>
+                        <li><a href="#">Offers</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Advertise with us</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                        <li><a href="#">Destinations</a></li>
+                        <li><a href="#">Blogs</a></li>
+                        <li><a href="#">Terms and Conditions</a></li>
+                        <li><a href="#">Conditions of carriage</a></li>
+                        <li><a href="#">Manage your cookie preferences</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                        <li><a href="#">International Travel Tips</a></li>
+                        <li><a href="#">Web check-in advisory</a></li>
+                        <li><a href="#">Purchase requirement</a></li>
+                        <li><a href="#">Download app</a></li>
+                        <li><a href="#">Flight status</a></li>
+                        <li><a href="#">Flight status</a></li>
+                        <li><a href="#">Domestic Flights</a></li>
+                        <li><a href="#">International Flights</a></li>
+                        <li><a href="#">Passenger Charter</a></li>
+                        <li><a href="#">Flight Schedule</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>MEDIA</h3>
+                    <ul>
+                        <li><a href="#">Press releases</a></li>
+                        <li><a href="#">Our awards</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                        <li><a href="#">Hello 6E Magazine</a></li>
+                        <li><a href="#">In-flight Entertainment</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <h5>2026 DevGo All rights reserved. | Developer @nageshwar ID0968</h5>
+            
+                Site map
+                &nbsp;
+            
+                Privacy Policy
+                &nbsp;
+            
+                Terms & conditions
+                &nbsp;
+                
+                Cookie Policy
+                &nbsp;
+                
+                Cyber security
+                &nbsp;
+                
+                Disclaimer
+            </div>
+            <div class="image">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz1FAFkobbvd-Em30xSA7Ebj5aLPkJMORjpQt-Go3YIg&s=10" alt="image">
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
